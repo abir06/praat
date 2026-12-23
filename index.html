@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="180.png">
+<link rel="icon" href="192.png">
+<title>Praat • Dutch practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:510px;padding:calc(22px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));background:#faf9f5;color:#122d59;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header,nav,.row,button,label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:clamp(24px,5vh,50px)}
+strong{display:flex;align-items:center;gap:9px;font-size:28px;letter-spacing:-1.3px}
+img{border-radius:11px;width:37px}
+button,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #dcdfe4;border-radius:16px;cursor:pointer}
+button,select{min-height:48px;font-weight:600;justify-content:center;padding:0 15px;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.42}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+header button{background:transparent;font-size:14px;border-radius:30px}
+label{position:relative}
+select{appearance:none;width:100%;padding:0 43px;overflow:hidden;text-overflow:ellipsis}
+label svg{position:absolute;pointer-events:none;left:15px}
+label svg:last-child{left:auto;right:15px}
+.row{margin:22px 1px 10px;font-size:14px;font-weight:600}
+#count{color:#566980}
+.track{background:#e2e5e9;border-radius:9px;height:6px;overflow:hidden}
+#bar{height:100%;background:#265ce3;border-radius:9px}
+article{background:#e1eeff url(canal.svg) center bottom/100% auto no-repeat;margin:20px 0 16px;border-radius:28px;text-align:center;padding:32px 20px 38%;overflow-wrap:anywhere;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(345px,51svh,485px)}
+small{font-size:12px;text-transform:uppercase;letter-spacing:1.7px;font-weight:700;color:#315ea7}
+h1{font-size:clamp(29px,8vw,38px);letter-spacing:-1px;line-height:1.16;margin:20px 0 26px;text-wrap:balance}
+.primary{background:#2056db;color:white;border:0}
+#listen{border-radius:40px;padding:0 26px;height:54px;box-shadow:0 5px 12px #1648ae23;font-size:17px}
+nav button{flex:1;height:56px}
+#known{margin:12px auto 0;background:transparent;border:none;font-size:15px}
+#known[aria-pressed=true]{color:#087157;background:#ddf5eb}
+dialog{background:#faf9f5;color:inherit;border:none;border-radius:22px;width:min(92%,460px);padding:22px}
+dialog::backdrop{background:#11275366}
+textarea{width:100%;padding:12px;cursor:text;line-height:1.5;margin-bottom:16px}
+p{line-height:1.45;font-size:15px}
+h2{margin:0}
+#notice{text-align:center;color:#944126}
+@media(max-height:760px){header{margin-bottom:14px}.row{margin-top:14px}article{min-height:290px;margin:14px 0;padding-top:22px}h1{margin:14px 0 18px;font-size:28px}#known{margin-top:4px}body{padding-top:calc(12px + env(safe-area-inset-top))}}
+</style>
+<header><strong><img src="192.png" alt="">Praat</strong>
+<button id="edit"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h4"/></svg>My questions</button></header>
+<label><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><select id="category" aria-label="Category"></select><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></label>
+<div class="row"><span id="position"></span><span id="count"></span></div>
+<div class="track"><div id="bar"></div></div>
+<article><small id="topic"></small><h1 lang="nl" aria-live="polite"></h1>
+<button id="listen" class="primary"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg><span>Listen</span></button></article>
+<nav><button id="prev"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Previous</button><button id="next" class="primary"><span>Next</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></nav>
+<button id="known"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Mark as learned</span></button>
+<p role="status" id="notice"></p>
+<dialog><h2>My questions</h2><p>Replace the examples or add to them. Put each question on a new line. Use [Travel] or another heading to start a category.</p><p>Saved on this device only. Keep a backup of your list.</p>
+<textarea rows="10" lang="nl" aria-label="Questions" spellcheck="false"></textarea>
+<p role="alert"></p><nav><button id="cancel">Cancel</button><button class="primary" id="save">Save list</button></nav></dialog>
+<script src="app.js"></script>
+</html>
