@@ -1,1 +1,21 @@
-{"name":"Praat – Dutch practice","short_name":"Praat","start_url":"./","scope":"./","display":"standalone","theme_color":"#faf9f5","background_color":"#faf9f5","icons":[{"src":"192.png","sizes":"192x192","type":"image/png"},{"src":"512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "Sir Abir Dutch tutorial",
+  "short_name": "Sir Abir Dutch tutorial",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#faf9f5",
+  "background_color": "#faf9f5",
+  "icons": [
+    {
+      "src": "192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
